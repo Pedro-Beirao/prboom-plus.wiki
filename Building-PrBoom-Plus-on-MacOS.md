@@ -1,7 +1,7 @@
 # Building PrBoom-Plus on MacOS
 This is a basic guide for building PrBoom-Plus for a x86_64 or arm64 MacOS target using brew. 
 ## Configure brew
-brew is a package manager for MacOS and Linux. we will use it to download everything we need to build PrBoom-Plus.
+[brew](https://brew.sh) is a package manager for MacOS and Linux. we will use it to download everything we need to build PrBoom-Plus.
 
 To install it we need to run:
 ```

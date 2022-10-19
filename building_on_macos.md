@@ -11,7 +11,7 @@ On x86_64 machines, brew will be installed in `/usr/local/homebrew`.
 
 On arm64 machines, brew will be installed in `/opt/homebrew`.
 ## Install Build Dependencies
-Install SDL2 and additional dependencies for PrBoom-Plus:
+Install cmake, SDL2 and additional dependencies for PrBoom-Plus:
 ```
 brew install cmake pcre sdl2 sdl2_net sdl2_image sdl2_mixer fluid-synth portmidi libmad dumb libvorbis
 ```
@@ -54,11 +54,11 @@ dylibbundler -od -b -x ./prboom-plus -d ./libs/ -p @executable_path/libs
 
 ## Final Steps
 
-Since this is a release build, it's customary to remove symbols from the binaries:
+Since this is a release build, it's customary to remove symbols from the binaries (and since we are changing the binary file, we will need to codesign it again):
 
 ```
-cd ~/prboom-plus/prboom2/release
 strip ./prboom-plus ./prboom-plus-game-server
+codesign --force --deep --preserve-metadata=entitlements,requirements,flags,runtime --sign - "./prboom-plus"
 ```
 Finally, add the files to an archive with today's date:
 ```

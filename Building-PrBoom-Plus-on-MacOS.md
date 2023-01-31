@@ -1,7 +1,7 @@
-# Building PrBoom-Plus on MacOS
-This is a basic guide for building PrBoom-Plus for a x86_64 or arm64 MacOS target using brew. 
+# Building PrBoom-Plus on macOS
+This is a basic guide for building PrBoom-Plus for a x86_64 or arm64 macOS target using brew. 
 ## Configure brew
-[brew](https://brew.sh) is a package manager for MacOS and Linux. we will use it to download everything we need to build PrBoom-Plus.
+[brew](https://brew.sh) is a package manager for macOS and Linux. we will use it to download everything we need to build PrBoom-Plus.
 
 To install it we need to run:
 ```
@@ -13,12 +13,12 @@ On arm64 machines, brew will be installed in `/opt/homebrew`.
 ## Install Build Dependencies
 Install cmake, SDL2 and additional dependencies for PrBoom-Plus:
 ```
-brew install cmake pcre sdl2 sdl2_net sdl2_image sdl2_mixer fluid-synth portmidi libmad dumb libvorbis
+brew install cmake pcre sdl2 sdl2_net sdl2_image sdl2_mixer fluid-synth portmidi mad dumb libvorbis
 ```
 ## Build PrBoom-Plus
 Make a clone of the PrBoom-Plus Git repository:
 ```
-git clone https://github.com/coelckers/prboom-plus
+git clone https://github.com/coelckers/prboom-plus.git
 ```
 Prepare the build folder, generate the build system, and compile:
 ```
@@ -62,5 +62,5 @@ codesign --force --deep --preserve-metadata=entitlements,requirements,flags,runt
 ```
 Finally, add the files to an archive with today's date:
 ```
-zip -j ~/prboom-plus-$(date +"%Y%m%d")-mac.zip .
+zip -r ./prboom-plus-$(date +"%Y%m%d")-mac.zip . -x .\*
 ```
